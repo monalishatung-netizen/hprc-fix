@@ -596,7 +596,7 @@ fun HprcIndividualScanPopup(
             Surface(modifier = Modifier.fillMaxSize(), color = Color.Black) {
                 Column(Modifier.fillMaxSize().padding(10.dp)) {
                     Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-                        Text(t("Individual Scan · ${who}", "ইন্ডিভিজুয়াল স্ক্যান · ${who}"), color = Color.White, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                        Text(t("Individual Scan .", "ইন্ডিভিজুয়াল স্ক্যান · "), color = Color.White, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
                         TextButton(onClick = { cameraFullscreen = false }) { Text("CLOSE", color = Color.White) }
                     }
                     Box(Modifier.weight(1f).fillMaxWidth().padding(vertical = 8.dp).clip(RoundedCornerShape(10.dp))) {
