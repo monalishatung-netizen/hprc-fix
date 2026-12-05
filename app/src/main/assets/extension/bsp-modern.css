@@ -1,0 +1,71 @@
+/* BSP-SMS shared "modern" skin for the extension tool pages. Purely visual: no layout/logic changes. */
+html{background:var(--page,#eef3fa)}
+body{font-family:Inter,'Segoe UI','Noto Sans Bengali','Noto Sans',system-ui,-apple-system,sans-serif!important;background:var(--page,linear-gradient(180deg,#eef4fb 0%,#f7f9fd 100%))!important;color:#1b2740!important;-webkit-font-smoothing:antialiased;line-height:1.45}
+h2,h3{color:var(--deep,#123b70)!important;font-weight:800!important;letter-spacing:.1px}
+p,.subtitle,.hint,.hint-note,.card-desc{color:#5b6b82}
+
+/* cards / panels */
+.card,.box,.panel,.lang-box,.cmds,.group-box,.info-bar{border-radius:16px!important;border:1px solid #dfe8f3!important;box-shadow:0 6px 18px rgba(23,59,112,.07)!important}
+.card-title,.panel-title{color:var(--deep,#123b70)!important;font-weight:800!important}
+.group-box{background:#f8fbff!important}
+
+/* buttons: keep each button's own colour, add shape, depth and feedback */
+button{border-radius:12px!important;font-weight:700!important;letter-spacing:.1px;box-shadow:0 5px 12px rgba(23,59,112,.18);background-image:linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,0))!important;transition:transform .12s ease,box-shadow .12s ease,filter .12s ease;cursor:pointer}
+button:hover:not(:disabled){filter:brightness(1.07);transform:translateY(-1px);box-shadow:0 8px 16px rgba(23,59,112,.22)}
+button:active:not(:disabled){transform:scale(.98);box-shadow:0 2px 6px rgba(23,59,112,.18)}
+button:disabled{box-shadow:none;opacity:.65;cursor:not-allowed}
+.btn-mini,.clear-col-btn,.tab-btn{box-shadow:none!important;background-image:none!important;transform:none!important}
+.tab-btn{border-radius:11px!important}
+
+/* form controls */
+input,select,textarea{border-radius:11px!important;border:1px solid #d1ddec!important;background-color:#fff!important;transition:border-color .15s ease,box-shadow .15s ease;font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:none!important;border-color:#4f93d6!important;box-shadow:0 0 0 3px rgba(23,102,167,.16)!important}
+input[type=file]{padding:7px!important;background:#f6f9fd!important}
+input[type=checkbox],input[type=radio]{accent-color:#1766a7}
+
+/* status line */
+#status{border-radius:12px!important}
+
+/* scrollbars */
+::-webkit-scrollbar{width:7px;height:7px}
+::-webkit-scrollbar-thumb{background:#c3d1e4;border-radius:8px}
+::-webkit-scrollbar-track{background:transparent}
+
+/* ---- dark glass (set by bsp-theme.js from the app theme) ---- */
+html[data-theme=dark] body{color:#f1f5f9!important}
+html[data-theme=dark] h2,html[data-theme=dark] h3,html[data-theme=dark] .card-title,html[data-theme=dark] .panel-title{color:var(--brand,#8db9f0)!important}
+html[data-theme=dark] p,html[data-theme=dark] .subtitle,html[data-theme=dark] .hint,html[data-theme=dark] .hint-note,html[data-theme=dark] .card-desc,html[data-theme=dark] label,html[data-theme=dark] small{color:#b4c0d0!important}
+html[data-theme=dark] .card,html[data-theme=dark] .box,html[data-theme=dark] .panel,html[data-theme=dark] .lang-box,html[data-theme=dark] .cmds,html[data-theme=dark] .group-box,html[data-theme=dark] .info-bar{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.18)!important;color:#f1f5f9!important;box-shadow:0 8px 20px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.12)!important}
+html[data-theme=dark] input,html[data-theme=dark] select,html[data-theme=dark] textarea{background-color:rgba(255,255,255,.08)!important;color:#f8fafc!important;border-color:rgba(255,255,255,.24)!important}
+html[data-theme=dark] input[type=file]{background:rgba(255,255,255,.08)!important}
+html[data-theme=dark] ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.25)}
+
+/* auto-collected light panels -> glass in dark mode */
+html[data-theme=dark] #detectedInfo{background:rgba(255,255,255,.08)!important;color:#f1f5f9!important;border-color:rgba(255,255,255,.18)!important}
+html[data-theme=dark] #status{background:rgba(255,255,255,.08)!important;color:#f1f5f9!important;border-color:rgba(255,255,255,.18)!important}
+html[data-theme=dark] .badge{background:rgba(255,255,255,.08)!important;color:#f1f5f9!important;border-color:rgba(255,255,255,.18)!important}
+html[data-theme=dark] .box{background:rgba(255,255,255,.08)!important;color:#f1f5f9!important;border-color:rgba(255,255,255,.18)!important}
+html[data-theme=dark] .card{background:rgba(255,255,255,.08)!important;color:#f1f5f9!important;border-color:rgba(255,255,255,.18)!important}
+html[data-theme=dark] .cmds{background:rgba(255,255,255,.08)!important;color:#f1f5f9!important;border-color:rgba(255,255,255,.18)!important}
+html[data-theme=dark] .group-box{background:rgba(255,255,255,.08)!important;color:#f1f5f9!important;border-color:rgba(255,255,255,.18)!important}
+html[data-theme=dark] .info-bar{background:rgba(255,255,255,.08)!important;color:#f1f5f9!important;border-color:rgba(255,255,255,.18)!important}
+html[data-theme=dark] .mark-col{background:rgba(255,255,255,.08)!important;color:#f1f5f9!important;border-color:rgba(255,255,255,.18)!important}
+html[data-theme=dark] .panel{background:rgba(255,255,255,.08)!important;color:#f1f5f9!important;border-color:rgba(255,255,255,.18)!important}
+html[data-theme=dark] .unmatched-list{background:rgba(255,255,255,.08)!important;color:#f1f5f9!important;border-color:rgba(255,255,255,.18)!important}
+
+/* dark text colours -> light on glass */
+html[data-theme=dark] #detectedInfo{color:#f1f5f9!important}
+html[data-theme=dark] .card-desc{color:#f1f5f9!important}
+html[data-theme=dark] .card-title{color:#f1f5f9!important}
+html[data-theme=dark] .group-header{color:#f1f5f9!important}
+html[data-theme=dark] .info-bar{color:#f1f5f9!important}
+html[data-theme=dark] .mark-col-title{color:#f1f5f9!important}
+html[data-theme=dark] .panel-title{color:#f1f5f9!important}
+html[data-theme=dark] .subtitle{color:#f1f5f9!important}
+html[data-theme=dark] .unmatched-list{color:#f1f5f9!important}
+html[data-theme=dark] h3{color:#f1f5f9!important}
+html[data-theme=dark] label{color:#f1f5f9!important}
+html[data-theme=dark] p{color:#f1f5f9!important}
+
+/* keep headings in the brand colour in dark mode (must stay last) */
+html[data-theme=dark] h2,html[data-theme=dark] h3,html[data-theme=dark] .card-title,html[data-theme=dark] .panel-title{color:var(--brand,#8db9f0)!important}
