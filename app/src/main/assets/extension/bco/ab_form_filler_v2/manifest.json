@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "A/B/C/D Form Filler - Multi Website",
+  "version": "3.0.0",
+  "description": "Finds every student row and box on the page and fills A/B/C/D by your rules. Does not submit forms.",
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "A/B Form Filler"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A/B/C/D Form Filler</title>
+<style>
+body{font:14px Arial,sans-serif;width:330px;padding:14px;color:#222}h2{font-size:18px;margin:0 0 8px}h3{font-size:14px;margin:14px 0 4px}
+p{font-size:12px;line-height:1.45;color:#555}.btn{width:100%;padding:10px;margin:7px 0 0;border:0;border-radius:7px;background:#1769aa;color:white;font-weight:700;cursor:pointer}
+.secondary{background:#555}.mini{width:auto;padding:7px 10px;margin:4px 4px 0 0;font-size:12px}#status{margin-top:10px;white-space:pre-wrap;font-size:12px;line-height:1.45}
+label{display:block;margin:9px 0 4px;font-weight:600}input,textarea{width:100%;box-sizing:border-box;padding:8px;border:1px solid #bbb;border-radius:6px}
+input[type=checkbox]{width:auto;margin-right:4px}.row2{display:flex;gap:8px}.row2>div{flex:1}.g{display:flex;gap:12px;margin:6px 0}.g label{margin:0;font-weight:700}
+.small{font-size:11px;color:#666;font-weight:400}table.rt{width:100%;border-collapse:collapse;font-size:12px}table.rt td,table.rt th{border:1px solid #ddd;padding:4px;text-align:center}
+#preview{font-size:12px;line-height:1.55;background:#f4f8fc;border:1px solid #cfe0f1;border-radius:7px;padding:8px;white-space:pre-wrap}
+</style>  <link rel="stylesheet" href="../../bsp-modern.css">
+  <script src="../../bsp-theme.js"></script>
+</head><body>
+<h2>A/B/C/D Form Filler</h2>
+<p>Finds every student row and every box by itself (any number of students, any number of boxes: 11, 15 ...). Fills by the rules below. It never submits.</p>
+<button class="btn" id="detect">Auto Detect Students &amp; Boxes</button>
+<button class="btn" id="fill">Fill ALL students now</button>
+<label for="limit">Only the first N students <span class="small">(leave empty = all students)</span></label><input id="limit" type="number" min="1" placeholder="all">
+
+<h3>Grade rules</h3>
+<div>
+ <button class="btn secondary mini" id="pClassic">Classic (A+B)</button>
+ <button class="btn secondary mini" id="pAB5">A+B, every 5</button>
+ <button class="btn secondary mini" id="pABC5">A+B+C, every 5</button>
+</div>
+<label for="block">Rule changes after every <span class="small">students</span></label><input id="block" type="number" min="1" value="10">
+<label>Grades to use <span class="small">(first ticked grade gets all the boxes that are left)</span></label>
+<div class="g"><label><input type="checkbox" id="gA" checked>A</label><label><input type="checkbox" id="gB" checked>B</label><label><input type="checkbox" id="gC">C</label><label><input type="checkbox" id="gD">D</label></div>
+<table class="rt"><tr><th>Grade</th><th>Boxes for 1st group</th><th>Change each group</th></tr>
+<tr><td>B</td><td><input id="sB" type="number" value="2"></td><td><input id="tB" type="number" value="1"></td></tr>
+<tr><td>C</td><td><input id="sC" type="number" value="0"></td><td><input id="tC" type="number" value="0"></td></tr>
+<tr><td>D</td><td><input id="sD" type="number" value="0"></td><td><input id="tD" type="number" value="0"></td></tr></table>
+<p class="small">Example: B = 2 and +1 means the 1st group of students gets 2 B, the next group 3 B, then 4 B ... Everything else is A (or the first ticked grade).</p>
+<label for="ranges">Advanced: exact counts for student ranges <span class="small">(optional, overrides the table)</span></label>
+<textarea id="ranges" rows="3" placeholder="1-5: B=2, C=1&#10;6-10: B=3, D=1&#10;11+: B=4"></textarea>
+<label><input type="checkbox" id="shuffle" checked>Mix the letters randomly inside each student</label>
+<label for="nBoxes">Boxes per student for the preview <span class="small">(auto-filled after Detect)</span></label><input id="nBoxes" type="number" min="2" value="11">
+<div id="preview"></div>
+
+<button class="btn" id="manualMode" data-on="0" style="background:#1769aa">Manual A/B/C/D Mode: OFF (tap to turn on)</button>
+<button class="btn secondary" id="manualToggle">Manual selector settings</button>
+<div id="manual" hidden>
+<label for="row">One person's form/row selector</label><input id="row" placeholder=".person-row">
+<label for="fields">Text boxes selector inside each row</label><input id="fields" placeholder="input[type='text']">
+<button class="btn secondary" id="save">Save selectors</button>
+<button class="btn secondary" id="clearManual">Go back to automatic detection</button>
+</div>
+<div id="status">Open the marks page, then tap Auto Detect.</div>
+<script src="popup.js"></script></body></html>
