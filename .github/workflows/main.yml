@@ -1,24 +1,31 @@
-name: Build BSP-SMS Android APK
+name: BSP SMS Android Build
 
 on:
-  workflow_dispatch:
   push:
-    branches: [ main, master ]
-    paths:
-      - 'app/**'
-      - 'build.gradle.kts'
-      - 'settings.gradle.kts'
-      - 'gradle.properties'
-      - '.github/workflows/build-apk.yml'
+    branches:
+      - main
+      - master
+  pull_request:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: android-build-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  android-build:
+  build:
+    name: Build Android APK and AAB
     runs-on: ubuntu-latest
+    timeout-minutes: 45
+
     steps:
-      - name: Checkout repository
+      - name: Checkout Source
         uses: actions/checkout@v4
 
       - name: Set up JDK 17
@@ -27,46 +34,74 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install Android 35 SDK packages
-        run: sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
-
-      - name: Set up Gradle 8.9
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.9'
-
-      - name: Verify project root
+      - name: Accept Android SDK Licenses & Install Packages
         run: |
-          test -f settings.gradle.kts
-          test -f app/build.gradle.kts
-          gradle --version
+          mkdir -p "$ANDROID_HOME/licenses"
+          printf "\n24333f8a63b6825ea9c5514f83c2829b004d1fee" > "$ANDROID_HOME/licenses/android-sdk-license"
+          printf "\n84831b9409646a918e30573bab4c9c91346d8abd" > "$ANDROID_HOME/licenses/android-sdk-preview-license"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
-      - name: Decode release keystore (only when the secret exists)
-        env:
-          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+      - name: Locate Project & Prepare Gradle Wrapper
         run: |
-          if [ -n "$KEYSTORE_BASE64" ]; then
-            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
-            echo "KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
-          else
-            echo "No KEYSTORE_BASE64 secret: release APK will be unsigned."
+          PROJECT_DIR=$(find . -maxdepth 3 \( -name "settings.gradle" -o -name "settings.gradle.kts" \) -printf "%h\n" | head -n 1)
+          if [ -z "$PROJECT_DIR" ]; then
+            echo "Error: Could not find settings.gradle or settings.gradle.kts in repository!"
+            ls -la
+            exit 1
           fi
+          echo "PROJECT_DIR=$PROJECT_DIR" >> $GITHUB_ENV
+          cd "$PROJECT_DIR"
+          if [ ! -f gradlew ]; then
+            echo "gradlew not found — generating wrapper..."
+            gradle wrapper --gradle-version 8.7
+          fi
+          chmod +x gradlew
 
-      - name: Build debug and release APKs
-        env:
-          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: gradle :app:assembleDebug :app:assembleRelease --no-daemon --stacktrace
+      - name: Validate Project
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: |
+          ./gradlew --version
+          ./gradlew tasks --no-daemon
 
-      - name: Upload APKs
+      - name: Clean Project
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: ./gradlew clean --no-daemon
+
+      - name: Build Debug APK
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: ./gradlew assembleDebug --stacktrace --no-daemon
+
+      - name: Build Release APK
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: ./gradlew assembleRelease --stacktrace --no-daemon
+
+      - name: Build Release AAB
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: ./gradlew bundleRelease --stacktrace --no-daemon
+
+      - name: Upload Debug APK
         uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: bsp-sms-android-apks
-          path: |
-            app/build/outputs/apk/debug/*.apk
-            app/build/outputs/apk/release/*.apk
-          if-no-files-found: error
+          name: BSP-SMS-Debug-APK
+          path: "**/build/outputs/apk/debug/*.apk"
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Upload Release APK
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: BSP-SMS-Release-APK
+          path: "**/build/outputs/apk/release/*.apk"
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Upload Release AAB
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: BSP-SMS-Release-AAB
+          path: "**/build/outputs/bundle/release/*.aab"
+          if-no-files-found: warn
+          retention-days: 14
